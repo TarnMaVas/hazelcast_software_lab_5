@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: apz-task5
+data:
+  HZ_CLUSTER_NAME: "assignment-5"
+  HZ_MEMBERS: "hazelcast-0.hazelcast-headless:5701,hazelcast-1.hazelcast-headless:5701,hazelcast-2.hazelcast-headless:5701"
+  HZ_QUEUE_NAME: "counter-transactions"
+  HZ_MAP_NAME: "transaction-logs"
+  LOGGING_SERVICE_NAME: "logging-service"
+  COUNTER_SERVICE_NAME: "counter-service"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hazelcast-server-config
+  namespace: apz-task5
+data:
+  hazelcast.yaml: |
+    hazelcast:
+      cluster-name: assignment-5
+      network:
+        port:
+          port: 5701
+          auto-increment: false
+        join:
+          multicast:
+            enabled: false
+          tcp-ip:
+            enabled: true
+            member-list:
+              - hazelcast-0.hazelcast-headless
+              - hazelcast-1.hazelcast-headless
+              - hazelcast-2.hazelcast-headless
